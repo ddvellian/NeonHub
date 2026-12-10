@@ -43,7 +43,7 @@ jobs:
           node-version: 24
 
       - name: Setup Java 21
-        uses: actions/setup-java@v4
+        uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: 21
@@ -96,7 +96,12 @@ jobs:
           name: android-apk
 
       - name: Attach APK to GitHub Release
-        uses: softprops/action-gh-release@v2
-        with:
-          draft: false
-          files: NeonHub-${{ github.ref_name }}.apk
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "${{ github.ref_name }}" >/dev/null 2>&1; then
+            gh release upload "${{ github.ref_name }}" "NeonHub-${{ github.ref_name }}.apk" --clobber
+            gh release edit "${{ github.ref_name }}" --draft=false
+          else
+            gh release create "${{ github.ref_name }}" "NeonHub-${{ github.ref_name }}.apk" --title "NeonHub ${{ github.ref_name }}" --generate-notes
+          fi
