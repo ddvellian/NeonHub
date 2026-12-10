@@ -1,7 +1,7 @@
 import { Capacitor } from '@capacitor/core';
 
 export const APP_VERSION = '1.0.0';
-export const GITHUB_REPO = 'ddvellian/neonhub';
+export const GITHUB_REPO = 'ddvellian/NeonHub';
 
 function isNewerVersion(latest, current) {
   const a = String(latest).replace(/^v/, '').split('.').map(Number);
