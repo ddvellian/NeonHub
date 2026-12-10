@@ -1,6 +1,6 @@
 import { Capacitor } from '@capacitor/core';
 
-export const APP_VERSION = '1.0.0';
+export const APP_VERSION = '1.0.1';
 export const GITHUB_REPO = 'ddvellian/NeonHub';
 
 function isNewerVersion(latest, current) {

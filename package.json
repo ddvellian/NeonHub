@@ -1,6 +1,6 @@
 {
   "name": "neonhub",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "NeonHub — личный хаб подписок, бюджета, целей и привычек",
   "main": "electron/main.cjs",
   "scripts": {
