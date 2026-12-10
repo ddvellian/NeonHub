@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#060711" />
+  <title>NeonHub</title>
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body data-accent="purple">
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <!-- Экран загрузки сессии -->
+  <div id="splash-screen" class="center-screen">
+    <div class="glass-card splash-card">
+      <div class="brand-logo large">◈</div>
+      <h2>NeonHub</h2>
+      <p class="muted">Подключение к облаку...</p>
+    </div>
+  </div>
+
+  <!-- Экран входа / регистрации -->
+  <div id="auth-screen" class="center-screen hidden">
+    <div class="glass-card auth-card">
+      <div class="auth-header">
+        <div class="brand-logo large">◈</div>
+        <h1>NeonHub</h1>
+        <p class="muted">Единая синхронизация между ПК и телефоном</p>
+      </div>
+
+      <div class="segmented" id="auth-mode-tabs">
+        <button type="button" class="seg-btn active" data-mode="login">Вход</button>
+        <button type="button" class="seg-btn" data-mode="register">Регистрация</button>
+      </div>
+
+      <form id="auth-form" class="stack-form">
+        <label class="field">
+          <span>Электронная почта</span>
+          <input type="email" id="auth-email" required placeholder="name@example.com" autocomplete="email" />
+        </label>
+        <label class="field">
+          <span>Пароль</span>
+          <input type="password" id="auth-password" required minlength="6" placeholder="Минимум 6 символов" autocomplete="current-password" />
+        </label>
+        <div id="auth-error" class="alert-box danger hidden"></div>
+        <button type="submit" id="auth-submit-btn" class="btn btn-primary btn-full">Войти в хаб</button>
+      </form>
+
+      <div class="auth-divider"><span>или</span></div>
+      <button type="button" id="local-mode-btn" class="btn btn-ghost btn-full">Продолжить локально (без облака)</button>
+    </div>
+  </div>
+
+  <!-- Основное приложение -->
+  <div id="app-shell" class="app-shell hidden">
+    <!-- Плашка обновления -->
+    <div id="update-banner" class="update-banner hidden">
+      <span id="update-banner-text">Доступна новая версия NeonHub</span>
+      <div class="update-banner-actions">
+        <a id="update-download-link" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-primary">Обновить</a>
+        <button type="button" id="update-dismiss-btn" class="icon-btn" aria-label="Скрыть">✕</button>
+      </div>
+    </div>
+
+    <!-- Верхняя навигация (десктоп + шапка мобильной) -->
+    <header class="topbar">
+      <div class="brand" id="brand-home-btn" role="button" tabindex="0">
+        <span class="brand-logo">◈</span>
+        <span class="brand-name">NeonHub</span>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Разделы">
+        <button class="nav-btn active" data-tab="home">Главная</button>
+        <button class="nav-btn" data-tab="subs">Подписки</button>
+        <button class="nav-btn" data-tab="budget">Бюджет</button>
+        <button class="nav-btn" data-tab="space">Пространство</button>
+        <button class="nav-btn" data-tab="settings">Настройки</button>
+      </nav>
+
+      <div class="sync-pill" id="sync-status-pill" title="Статус синхронизации">
+        <span class="sync-dot" id="sync-dot"></span>
+        <span id="sync-text">Облако</span>
+      </div>
+    </header>
+
+    <!-- Контент разделов -->
+    <main id="main-content" class="main-content"></main>
+
+    <!-- Нижний док (мобильный) -->
+    <nav class="mobile-dock" aria-label="Мобильная навигация">
+      <button class="dock-btn active" data-tab="home">
+        <span class="dock-ico">◈</span><span>Главная</span>
+      </button>
+      <button class="dock-btn" data-tab="subs">
+        <span class="dock-ico">⚡</span><span>Подписки</span>
+      </button>
+      <button class="dock-btn" data-tab="budget">
+        <span class="dock-ico">◎</span><span>Бюджет</span>
+      </button>
+      <button class="dock-btn" data-tab="space">
+        <span class="dock-ico">❖</span><span>Хаб</span>
+      </button>
+      <button class="dock-btn" data-tab="settings">
+        <span class="dock-ico">⚙</span><span>Настр.</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Универсальное модальное окно -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true">
+    <div class="glass-card modal-card">
+      <div class="modal-header">
+        <h3 id="modal-title">Заголовок</h3>
+        <button type="button" id="modal-close-btn" class="icon-btn" aria-label="Закрыть">✕</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- Уведомления Toast -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
